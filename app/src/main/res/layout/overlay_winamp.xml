@@ -1,0 +1,575 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/rootContainer"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content">
+
+    <!-- Main Winamp Window -->
+    <LinearLayout
+        android:id="@+id/winampRoot"
+        android:layout_width="310dp"
+        android:layout_height="wrap_content"
+        android:background="@drawable/winamp_frame_bg"
+        android:orientation="vertical"
+        android:padding="5dp">
+
+        <!-- Title Bar (Drag Handle) -->
+        <LinearLayout
+            android:id="@+id/titleBar"
+            android:layout_width="match_parent"
+            android:layout_height="20dp"
+            android:background="#1D2033"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="6dp"
+            android:paddingEnd="3dp">
+
+            <View
+                android:id="@+id/titleDot"
+                android:layout_width="8dp"
+                android:layout_height="8dp"
+                android:layout_marginEnd="6dp"
+                android:background="#D4AF37" />
+
+            <TextView
+                android:id="@+id/tvTitleBar"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:ellipsize="marquee"
+                android:focusable="true"
+                android:focusableInTouchMode="true"
+                android:fontFamily="monospace"
+                android:letterSpacing="0.05"
+                android:marqueeRepeatLimit="marquee_forever"
+                android:scrollHorizontally="true"
+                android:singleLine="true"
+                android:text="WINAMP :: SPOTIFY"
+                android:textColor="#D4AF37"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btnShadePlayPause"
+                android:layout_width="20dp"
+                android:layout_height="16dp"
+                android:layout_marginEnd="3dp"
+                android:background="@drawable/winamp_button_bg"
+                android:fontFamily="monospace"
+                android:gravity="center"
+                android:text="▶"
+                android:textColor="#00FF00"
+                android:textSize="9sp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/btnSkin"
+                android:layout_width="26dp"
+                android:layout_height="16dp"
+                android:layout_marginEnd="3dp"
+                android:background="@drawable/winamp_button_bg"
+                android:fontFamily="monospace"
+                android:gravity="center"
+                android:text="SKN"
+                android:textColor="#D4AF37"
+                android:textSize="8sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btnBubble"
+                android:layout_width="20dp"
+                android:layout_height="16dp"
+                android:layout_marginEnd="3dp"
+                android:background="@drawable/winamp_button_bg"
+                android:fontFamily="monospace"
+                android:gravity="center"
+                android:text="●"
+                android:textColor="#00FF00"
+                android:textSize="9sp" />
+
+            <TextView
+                android:id="@+id/btnShade"
+                android:layout_width="20dp"
+                android:layout_height="16dp"
+                android:layout_marginEnd="3dp"
+                android:background="@drawable/winamp_button_bg"
+                android:fontFamily="monospace"
+                android:gravity="center"
+                android:text="_"
+                android:textColor="#FFFFFF"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/btnClose"
+                android:layout_width="20dp"
+                android:layout_height="16dp"
+                android:background="@drawable/winamp_button_bg"
+                android:fontFamily="monospace"
+                android:gravity="center"
+                android:text="X"
+                android:textColor="#FF6B6B"
+                android:textSize="10sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- Full Player Body (Hidden in Windowshade mode) -->
+        <LinearLayout
+            android:id="@+id/playerBody"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:orientation="vertical">
+
+            <!-- LCD Section: Timer + Spectrum + Marquee -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <!-- Left LCD: Status + Timer + Spectrum -->
+                <LinearLayout
+                    android:layout_width="104dp"
+                    android:layout_height="62dp"
+                    android:background="@drawable/winamp_lcd_bg"
+                    android:orientation="vertical"
+                    android:padding="4dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/tvPlayState"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="monospace"
+                            android:text="▶"
+                            android:textColor="#00FF00"
+                            android:textSize="11sp" />
+
+                        <TextView
+                            android:id="@+id/tvTimer"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:fontFamily="monospace"
+                            android:gravity="end"
+                            android:text="00:00"
+                            android:textColor="#00FF00"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <com.winampify.overlay.SpectrumView
+                        android:id="@+id/spectrumView"
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_marginTop="4dp"
+                        android:layout_weight="1" />
+                </LinearLayout>
+
+                <!-- Right LCD: Marquee + Bitrate Badges -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="62dp"
+                    android:layout_marginStart="5dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tvTrackMarquee"
+                        android:layout_width="match_parent"
+                        android:layout_height="24dp"
+                        android:background="@drawable/winamp_lcd_bg"
+                        android:ellipsize="marquee"
+                        android:focusable="true"
+                        android:focusableInTouchMode="true"
+                        android:fontFamily="monospace"
+                        android:gravity="center_vertical"
+                        android:marqueeRepeatLimit="marquee_forever"
+                        android:paddingHorizontal="6dp"
+                        android:scrollHorizontally="true"
+                        android:singleLine="true"
+                        android:text="Putar lagu di Spotify..."
+                        android:textColor="#00FF00"
+                        android:textSize="11sp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/tvKbpsVal"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/winamp_lcd_bg"
+                            android:fontFamily="monospace"
+                            android:paddingHorizontal="4dp"
+                            android:paddingVertical="1dp"
+                            android:text="320"
+                            android:textColor="#00FF00"
+                            android:textSize="9sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="3dp"
+                            android:text="kbps"
+                            android:textColor="#B0B3C6"
+                            android:textSize="9sp" />
+
+                        <TextView
+                            android:id="@+id/tvKhzVal"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="6dp"
+                            android:background="@drawable/winamp_lcd_bg"
+                            android:fontFamily="monospace"
+                            android:paddingHorizontal="4dp"
+                            android:paddingVertical="1dp"
+                            android:text="44"
+                            android:textColor="#00FF00"
+                            android:textSize="9sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="3dp"
+                            android:text="kHz"
+                            android:textColor="#B0B3C6"
+                            android:textSize="9sp" />
+
+                        <TextView
+                            android:id="@+id/tvStereo"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:fontFamily="monospace"
+                            android:gravity="end"
+                            android:text="STEREO"
+                            android:textColor="#00FF00"
+                            android:textSize="9sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/tvArtistName"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:ellipsize="end"
+                        android:fontFamily="monospace"
+                        android:singleLine="true"
+                        android:text="Spotify Broadcast"
+                        android:textColor="#C8CBE0"
+                        android:textSize="10sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Seek Bar -->
+            <SeekBar
+                android:id="@+id/seekBar"
+                android:layout_width="match_parent"
+                android:layout_height="18dp"
+                android:layout_marginTop="4dp"
+                android:progressBackgroundTint="#141521"
+                android:progressTint="#D4AF37"
+                android:thumbTint="#D4AF37" />
+
+            <!-- Transport Controls -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="28dp"
+                android:layout_marginTop="2dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/btnPrev"
+                    android:layout_width="28dp"
+                    android:layout_height="24dp"
+                    android:background="@drawable/winamp_button_bg"
+                    android:fontFamily="monospace"
+                    android:gravity="center"
+                    android:text="|◀"
+                    android:textColor="#E2E4F0"
+                    android:textSize="10sp" />
+
+                <TextView
+                    android:id="@+id/btnPlay"
+                    android:layout_width="28dp"
+                    android:layout_height="24dp"
+                    android:layout_marginStart="2dp"
+                    android:background="@drawable/winamp_button_bg"
+                    android:fontFamily="monospace"
+                    android:gravity="center"
+                    android:text="▶"
+                    android:textColor="#00FF00"
+                    android:textSize="10sp" />
+
+                <TextView
+                    android:id="@+id/btnPause"
+                    android:layout_width="28dp"
+                    android:layout_height="24dp"
+                    android:layout_marginStart="2dp"
+                    android:background="@drawable/winamp_button_bg"
+                    android:fontFamily="monospace"
+                    android:gravity="center"
+                    android:text="||"
+                    android:textColor="#E2E4F0"
+                    android:textSize="10sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/btnStop"
+                    android:layout_width="28dp"
+                    android:layout_height="24dp"
+                    android:layout_marginStart="2dp"
+                    android:background="@drawable/winamp_button_bg"
+                    android:fontFamily="monospace"
+                    android:gravity="center"
+                    android:text="■"
+                    android:textColor="#E2E4F0"
+                    android:textSize="10sp" />
+
+                <TextView
+                    android:id="@+id/btnNext"
+                    android:layout_width="28dp"
+                    android:layout_height="24dp"
+                    android:layout_marginStart="2dp"
+                    android:background="@drawable/winamp_button_bg"
+                    android:fontFamily="monospace"
+                    android:gravity="center"
+                    android:text="▶|"
+                    android:textColor="#E2E4F0"
+                    android:textSize="10sp" />
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="1" />
+
+                <TextView
+                    android:id="@+id/btnLockMode"
+                    android:layout_width="wrap_content"
+                    android:layout_height="24dp"
+                    android:layout_marginEnd="3dp"
+                    android:background="@drawable/winamp_button_bg"
+                    android:fontFamily="monospace"
+                    android:gravity="center"
+                    android:paddingHorizontal="5dp"
+                    android:text="LOCK"
+                    android:textColor="#00FF00"
+                    android:textSize="8sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/btnAdMute"
+                    android:layout_width="wrap_content"
+                    android:layout_height="24dp"
+                    android:layout_marginEnd="3dp"
+                    android:background="@drawable/winamp_button_bg"
+                    android:fontFamily="monospace"
+                    android:gravity="center"
+                    android:paddingHorizontal="5dp"
+                    android:text="AD-MUTE"
+                    android:textColor="#00FF00"
+                    android:textSize="8sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/btnLyrics"
+                    android:layout_width="wrap_content"
+                    android:layout_height="24dp"
+                    android:layout_marginEnd="3dp"
+                    android:background="@drawable/winamp_button_bg"
+                    android:fontFamily="monospace"
+                    android:gravity="center"
+                    android:paddingHorizontal="5dp"
+                    android:text="LRC"
+                    android:textColor="#00FF00"
+                    android:textSize="8sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/btnOpenSpotify"
+                    android:layout_width="wrap_content"
+                    android:layout_height="24dp"
+                    android:background="@drawable/winamp_button_bg"
+                    android:fontFamily="monospace"
+                    android:gravity="center"
+                    android:paddingHorizontal="5dp"
+                    android:text="SPOTIFY"
+                    android:textColor="#1DB954"
+                    android:textSize="8sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- Mini Media Volume Slider -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="20dp"
+                android:layout_marginTop="4dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/tvVolLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:text="VOL"
+                    android:textColor="#D4AF37"
+                    android:textSize="8sp"
+                    android:textStyle="bold" />
+
+                <SeekBar
+                    android:id="@+id/volumeSeekBar"
+                    android:layout_width="0dp"
+                    android:layout_height="18dp"
+                    android:layout_marginHorizontal="4dp"
+                    android:layout_weight="1"
+                    android:progressBackgroundTint="#141521"
+                    android:progressTint="#00FF00"
+                    android:thumbTint="#00FF00" />
+
+                <TextView
+                    android:id="@+id/tvVolPercent"
+                    android:layout_width="32dp"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:gravity="end"
+                    android:text="50%"
+                    android:textColor="#00FF00"
+                    android:textSize="8sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- Expandable Winamp Lyrics Drawer -->
+            <LinearLayout
+                android:id="@+id/lyricsPanel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:background="@drawable/winamp_lcd_bg"
+                android:orientation="vertical"
+                android:padding="7dp"
+                android:visibility="visible">
+
+                <TextView
+                    android:id="@+id/tvLyricsPrev"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:fontFamily="monospace"
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:text=""
+                    android:textColor="#006600"
+                    android:textSize="10sp" />
+
+                <TextView
+                    android:id="@+id/tvLyricsCurrent"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginVertical="3dp"
+                    android:fontFamily="monospace"
+                    android:gravity="center"
+                    android:maxLines="2"
+                    android:text="♪ Lirik + Auto-Mute Iklan siap"
+                    android:textColor="#00FF00"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvLyricsNext"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:fontFamily="monospace"
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:text=""
+                    android:textColor="#008800"
+                    android:textSize="10sp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="20dp"
+                    android:layout_marginTop="5dp"
+                    android:gravity="center"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/btnOffsetMinus"
+                        android:layout_width="40dp"
+                        android:layout_height="18dp"
+                        android:background="@drawable/winamp_button_bg"
+                        android:fontFamily="monospace"
+                        android:gravity="center"
+                        android:text="-0.5s"
+                        android:textColor="#E2E4F0"
+                        android:textSize="8sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvLyricsOffset"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:fontFamily="monospace"
+                        android:gravity="center"
+                        android:text="SYNC: 0.0s"
+                        android:textColor="#D4AF37"
+                        android:textSize="8sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/btnOffsetPlus"
+                        android:layout_width="40dp"
+                        android:layout_height="18dp"
+                        android:layout_marginEnd="4dp"
+                        android:background="@drawable/winamp_button_bg"
+                        android:fontFamily="monospace"
+                        android:gravity="center"
+                        android:text="+0.5s"
+                        android:textColor="#E2E4F0"
+                        android:textSize="8sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/btnRetryLyrics"
+                        android:layout_width="38dp"
+                        android:layout_height="18dp"
+                        android:background="@drawable/winamp_button_bg"
+                        android:fontFamily="monospace"
+                        android:gravity="center"
+                        android:text="CARI"
+                        android:textColor="#00FF00"
+                        android:textSize="8sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Collapsible Mini Winamp Bubble (44dp x 44dp) -->
+    <TextView
+        android:id="@+id/bubbleView"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:background="@drawable/winamp_frame_bg"
+        android:fontFamily="monospace"
+        android:gravity="center"
+        android:text="♫"
+        android:textColor="#00FF00"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:visibility="gone" />
+</FrameLayout>

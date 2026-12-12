@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Winampify Overlay</string>
+    <string name="notification_listener_label">Winampify Media Bridge</string>
+    <string name="channel_name">Winampify Overlay Service</string>
+</resources>

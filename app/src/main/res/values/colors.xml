@@ -1,0 +1,9 @@
+<resources>
+    <color name="winamp_bg">#28293D</color>
+    <color name="winamp_bevel_light">#525573</color>
+    <color name="winamp_bevel_dark">#141521</color>
+    <color name="winamp_lcd_bg">#000000</color>
+    <color name="winamp_lcd_green">#00FF00</color>
+    <color name="winamp_lcd_dim">#008800</color>
+    <color name="winamp_gold">#D4AF37</color>
+</resources>
