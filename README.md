@@ -10,11 +10,6 @@ Aplikasi *floating overlay* bergaya **Winamp 2.x** untuk Android (Kotlin) yang m
 - **Mini Volume Slider (`VOL`) & Ad-Mute**: Mengatur volume media langsung dari overlay dan membisukan iklan Spotify secara otomatis.
 - **Eco OLED Lock Screen Lyrics**: Lirik hemat daya berlatar hitam murni saat layar terkunci.
 
-## Cara Build APK Otomatis via GitHub Actions
-1. Buat repositori baru di GitHub.
-2. Upload seluruh isi folder `WinampifyOverlay` (termasuk `.gitignore` dan `.github/workflows/build.yml`).
-3. Buka tab **Actions** di GitHub → pilih **Build Android APK** → klik **Run workflow** (atau otomatis berjalan saat *push* ke branch `main`/`master`).
-4. Setelah selesai, unduh **WinampifyOverlay-debug-apk** di bagian *Artifacts*.
 
 ## Cara Pakai di HP
 1. Pasang APK (untuk versi dengan *Notification Access* di Android, gunakan `adb install -r <nama-file>.apk`).
